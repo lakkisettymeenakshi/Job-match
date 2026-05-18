@@ -1,0 +1,31 @@
+body {
+  background: #0f1117;
+  color: white;
+  font-family: Arial;
+  padding: 40px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+button {
+  background: #00ff88;
+  border: none;
+  padding: 12px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.job {
+  background: #1a1d24;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+a {
+  color: #00ff88;
+}
