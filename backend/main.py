@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 app = FastAPI()
 
-# Enable frontend access
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,7 +15,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Skills to detect
+
 SKILLS = [
     "Python",
     "Java",
@@ -38,7 +38,7 @@ SKILLS = [
     "Git",
 ]
 
-# Greenhouse companies
+
 GREENHOUSE_COMPANIES = [
     "stripe",
     "airbnb",
@@ -59,7 +59,7 @@ GREENHOUSE_COMPANIES = [
     "figma"
 ]
 
-# Lever companies
+
 LEVER_COMPANIES = [
     "netflix",
     "figma",
@@ -73,7 +73,7 @@ LEVER_COMPANIES = [
 ]
 
 
-# Extract text from PDF
+
 def extract_text_from_pdf(file):
 
     text = ""
@@ -90,7 +90,7 @@ def extract_text_from_pdf(file):
     return text
 
 
-# Extract skills
+
 def extract_skills(text):
 
     found = []
@@ -103,7 +103,7 @@ def extract_skills(text):
     return found
 
 
-# Detect experience level
+
 def detect_experience_level(text):
 
     text = text.lower()
@@ -120,7 +120,7 @@ def detect_experience_level(text):
     return "mid"
 
 
-# Check if recent (last 7 days)
+
 def is_recent(date_string):
 
     if not date_string:
@@ -142,7 +142,7 @@ def is_recent(date_string):
         return True
 
 
-# Fetch Greenhouse jobs
+
 def fetch_greenhouse_jobs():
 
     jobs = []
@@ -173,7 +173,7 @@ def fetch_greenhouse_jobs():
     return jobs
 
 
-# Fetch Lever jobs
+
 def fetch_lever_jobs():
 
     jobs = []
@@ -204,7 +204,7 @@ def fetch_lever_jobs():
     return jobs
 
 
-# Fetch RemoteOK jobs
+
 def fetch_remoteok_jobs():
 
     jobs = []
@@ -236,7 +236,7 @@ def fetch_remoteok_jobs():
     return jobs
 
 
-# Combine all jobs
+
 def fetch_all_jobs():
 
     greenhouse_jobs = fetch_greenhouse_jobs()
@@ -254,7 +254,7 @@ def fetch_all_jobs():
     return all_jobs
 
 
-# Calculate matching score
+
 def calculate_match(resume_skills, description):
 
     score = 0
@@ -274,16 +274,16 @@ def calculate_match(resume_skills, description):
 @app.post("/match-jobs")
 async def match_jobs(file: UploadFile = File(...)):
 
-    # Extract resume text
+ 
     text = extract_text_from_pdf(file)
 
-    # Extract skills
+    
     resume_skills = extract_skills(text)
 
-    # Experience level
+   
     experience_level = detect_experience_level(text)
 
-    # Fetch jobs
+
     jobs = fetch_all_jobs()
 
     matched_jobs = []
@@ -298,7 +298,7 @@ async def match_jobs(file: UploadFile = File(...)):
         if not is_recent(job.get("date", "")):
             continue
 
-        # Good software job keywords
+       
         good_keywords = [
             "engineer",
             "developer",
@@ -315,7 +315,7 @@ async def match_jobs(file: UploadFile = File(...)):
             "devops"
         ]
 
-        # Bad jobs
+    
         bad_keywords = [
             "sales",
             "account",
@@ -334,7 +334,7 @@ async def match_jobs(file: UploadFile = File(...)):
         if not good_match or bad_match:
             continue
 
-        # Remove overly senior jobs
+       
         if experience_level == "mid":
 
             blocked_titles = [
@@ -350,13 +350,13 @@ async def match_jobs(file: UploadFile = File(...)):
             if any(word in title for word in blocked_titles):
                 continue
 
-        # Match score
+    
         score = calculate_match(
             resume_skills,
             description
         )
 
-        # Sponsorship bonus
+       
         sponsorship_keywords = [
             "visa",
             "sponsorship",
@@ -367,7 +367,7 @@ async def match_jobs(file: UploadFile = File(...)):
         if any(word in description for word in sponsorship_keywords):
             score += 10
 
-        # Keep good jobs
+       
         if score >= 10:
 
             matched_jobs.append({
@@ -377,7 +377,7 @@ async def match_jobs(file: UploadFile = File(...)):
                 "match": min(score, 100)
             })
 
-    # Sort highest match first
+ 
     matched_jobs.sort(
         key=lambda x: x["match"],
         reverse=True
@@ -391,7 +391,7 @@ async def match_jobs(file: UploadFile = File(...)):
     }
 
 
-# Health check
+
 @app.get("/")
 def home():
 
