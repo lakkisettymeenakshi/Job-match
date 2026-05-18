@@ -270,7 +270,7 @@ def calculate_match(resume_skills, description):
     return int((score / len(resume_skills)) * 100)
 
 
-# Main API endpoint
+
 @app.post("/match-jobs")
 async def match_jobs(file: UploadFile = File(...)):
 
